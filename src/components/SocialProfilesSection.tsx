@@ -11,6 +11,7 @@ import { SOCIAL_PROFILES } from '../data/socialProfiles';
 import { AmbientGlow } from './AmbientGlow';
 import { CarouselControls } from './CarouselControls';
 import { SocialProfileCard, type CardSlot } from './SocialProfileCard';
+import { ThinkingOrbsBackground } from './ThinkingOrbsBackground';
 import './SocialProfilesSection.css';
 
 function wrapIndex(index: number, length: number): number {
@@ -153,6 +154,7 @@ export function SocialProfilesSection() {
       </h2>
 
       <AmbientGlow />
+      <ThinkingOrbsBackground />
 
       <div
         className={`social-stage ${isDragging ? 'is-dragging' : ''}`}

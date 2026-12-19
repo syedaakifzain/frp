@@ -28,8 +28,47 @@
   width: 100%;
   min-height: clamp(640px, 88svh, 960px);
   padding: clamp(48px, 6vh, 80px) 0 clamp(40px, 5vh, 64px);
-  background: #000000 url('/bg-orb.jpg') center center / cover no-repeat;
+  background: radial-gradient(circle at 50% 45%, #0c0d10 0%, #040406 55%, #000000 100%);
   font-family: 'Times New Roman MT', 'Times New Roman', Times, serif;
+}
+
+/* ThinkingOrbs animated background */
+.thinking-orbs-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.thinking-orbs-bg__item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.28));
+}
+
+.thinking-orbs-bg__item--center {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(7.5);
+  opacity: 0.85;
+}
+
+.thinking-orbs-bg__item--left {
+  left: 14%;
+  top: 24%;
+  transform: translate(-50%, -50%) scale(4.2);
+  opacity: 0.65;
+}
+
+.thinking-orbs-bg__item--right {
+  right: 12%;
+  bottom: 20%;
+  transform: translate(50%, 50%) scale(4.6);
+  opacity: 0.68;
 }
 
 /* Ambient cyan glow layer */
@@ -54,8 +93,8 @@
   height: 128px;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 224, 255, 0.56) 0%,
-    rgba(0, 204, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(180, 180, 190, 0.06) 45%,
     transparent 74%
   );
   filter: blur(42px);
@@ -67,8 +106,8 @@
   height: 128px;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 224, 255, 0.54) 0%,
-    rgba(0, 204, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(180, 180, 190, 0.05) 45%,
     transparent 74%
   );
   filter: blur(42px);
@@ -81,8 +120,8 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(
     circle at center,
-    rgba(24, 185, 255, 0.16) 0%,
-    rgba(0, 120, 255, 0.06) 45%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(160, 160, 170, 0.03) 45%,
     transparent 72%
   );
   filter: blur(56px);
@@ -209,7 +248,7 @@
 }
 
 .social-card:focus-visible {
-  outline: 3px solid #0284c7;
+  outline: 3px solid #ffffff;
   outline-offset: 6px;
 }
 
@@ -217,79 +256,74 @@
   transform: translateY(-5px);
 }
 
-/* Blue featured surface */
+/* Monochrome obsidian & silver-grey surfaces */
 .social-card--blue {
   background:
-    radial-gradient(ellipse 68% 58% at 88% 88%, rgba(76, 240, 255, 0.92), transparent 52%),
-    radial-gradient(ellipse 75% 70% at 68% 66%, rgba(6, 112, 255, 0.88), transparent 58%),
-    radial-gradient(ellipse 80% 60% at 22% 92%, rgba(0, 92, 245, 0.9), transparent 62%),
-    linear-gradient(155deg, #021127 6%, #041c49 42%, #075ae6 76%, #0b85eb 100%);
-  border: 1px solid rgba(118, 239, 255, 0.36);
+    radial-gradient(ellipse 68% 58% at 88% 88%, rgba(255, 255, 255, 0.22), transparent 52%),
+    radial-gradient(ellipse 75% 70% at 68% 66%, rgba(160, 164, 172, 0.16), transparent 58%),
+    radial-gradient(ellipse 80% 60% at 22% 92%, rgba(90, 94, 102, 0.22), transparent 62%),
+    linear-gradient(155deg, #060607 6%, #111215 44%, #1e2025 78%, #2a2d33 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 0 30px rgba(0, 210, 255, 0.22),
-    0 26px 70px rgba(0, 82, 210, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 0 32px rgba(255, 255, 255, 0.08),
+    0 26px 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .social-card--blue:hover {
   box-shadow:
-    0 0 42px rgba(0, 224, 255, 0.34),
-    0 32px 80px rgba(0, 87, 210, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 0 42px rgba(255, 255, 255, 0.14),
+    0 32px 80px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-/* Magenta / Burgundy GitHub surface */
 .social-card--magenta {
   background:
-    radial-gradient(ellipse 70% 58% at 16% 52%, rgba(255, 92, 32, 0.88), transparent 56%),
-    radial-gradient(ellipse 75% 60% at 28% 92%, rgba(255, 18, 130, 0.85), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 80% 18%, rgba(162, 16, 62, 0.72), transparent 65%),
-    linear-gradient(135deg, #1b0309 4%, #5a081e 38%, #a10a3b 70%, #cf1063 100%);
-  border: 1px solid rgba(255, 150, 195, 0.28);
+    radial-gradient(ellipse 70% 58% at 16% 52%, rgba(220, 224, 230, 0.18), transparent 56%),
+    radial-gradient(ellipse 75% 60% at 28% 92%, rgba(140, 144, 152, 0.2), transparent 60%),
+    linear-gradient(135deg, #070708 4%, #141518 42%, #222429 74%, #2e3138 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 0 28px rgba(255, 36, 128, 0.22),
-    0 24px 60px rgba(130, 8, 52, 0.24),
+    0 0 28px rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .social-card--magenta:hover {
   box-shadow:
-    0 0 38px rgba(255, 56, 148, 0.34),
-    0 28px 72px rgba(150, 10, 62, 0.32),
+    0 0 36px rgba(255, 255, 255, 0.12),
+    0 28px 72px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
-/* Violet / Purple LinkedIn surface */
 .social-card--violet {
   background:
-    radial-gradient(ellipse 65% 50% at 88% 36%, rgba(92, 214, 255, 0.78), transparent 54%),
-    radial-gradient(ellipse 75% 65% at 72% 88%, rgba(180, 72, 255, 0.86), transparent 60%),
-    radial-gradient(ellipse 60% 55% at 18% 18%, rgba(44, 12, 92, 0.9), transparent 68%),
-    linear-gradient(145deg, #1b063b 6%, #4a129e 44%, #7b25da 76%, #a84ef8 100%);
-  border: 1px solid rgba(196, 152, 255, 0.3);
+    radial-gradient(ellipse 65% 50% at 88% 36%, rgba(235, 238, 242, 0.18), transparent 54%),
+    radial-gradient(ellipse 75% 65% at 72% 88%, rgba(150, 154, 162, 0.18), transparent 60%),
+    linear-gradient(145deg, #08080a 6%, #16171b 46%, #24262c 78%, #31343b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 0 28px rgba(145, 72, 255, 0.24),
-    0 24px 60px rgba(72, 16, 160, 0.24),
+    0 0 28px rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .social-card--violet:hover {
   box-shadow:
-    0 0 38px rgba(162, 96, 255, 0.36),
-    0 28px 72px rgba(84, 20, 178, 0.32),
+    0 0 36px rgba(255, 255, 255, 0.12),
+    0 28px 72px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 
-/* Neutral / Slate surface for additional profiles */
 .social-card--neutral {
   background:
-    radial-gradient(ellipse 70% 60% at 82% 84%, rgba(56, 189, 248, 0.45), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 18% 20%, rgba(99, 102, 241, 0.32), transparent 62%),
-    linear-gradient(155deg, #090d16 8%, #131c2e 52%, #1d2c4a 100%);
-  border: 1px solid rgba(148, 197, 255, 0.26);
+    radial-gradient(ellipse 70% 60% at 82% 84%, rgba(210, 214, 220, 0.16), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 18% 20%, rgba(130, 134, 142, 0.14), transparent 62%),
+    linear-gradient(155deg, #060607 8%, #131417 52%, #212328 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 0 24px rgba(56, 189, 248, 0.16),
-    0 24px 60px rgba(15, 23, 42, 0.28),
+    0 0 24px rgba(255, 255, 255, 0.05),
+    0 24px 60px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
@@ -309,14 +343,14 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at 64% 38%,
-    rgba(110, 248, 255, 0.62) 0%,
-    rgba(22, 185, 255, 0.32) 32%,
-    rgba(4, 34, 96, 0.18) 62%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(180, 184, 192, 0.12) 34%,
+    rgba(40, 42, 48, 0.16) 62%,
     transparent 76%
   );
   box-shadow:
-    inset 0 2px 18px rgba(150, 252, 255, 0.72),
-    0 -8px 34px rgba(34, 224, 255, 0.42);
+    inset 0 2px 18px rgba(255, 255, 255, 0.35),
+    0 -8px 34px rgba(255, 255, 255, 0.12);
   transform: rotate(-16deg);
   transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -327,9 +361,9 @@
 
 .social-card--magenta .social-card__streaks {
   background:
-    radial-gradient(ellipse 90% 18% at 24% 62%, rgba(255, 214, 120, 0.48), transparent 70%),
-    radial-gradient(ellipse 85% 22% at 20% 66%, rgba(80, 235, 255, 0.28), transparent 68%),
-    radial-gradient(ellipse 95% 28% at 15% 56%, rgba(255, 118, 42, 0.55), transparent 72%);
+    radial-gradient(ellipse 90% 18% at 24% 62%, rgba(255, 255, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 85% 22% at 20% 66%, rgba(190, 194, 202, 0.12), transparent 68%),
+    radial-gradient(ellipse 95% 28% at 15% 56%, rgba(130, 134, 142, 0.18), transparent 72%);
   transform: rotate(-12deg);
   transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -340,9 +374,9 @@
 
 .social-card--violet .social-card__streaks {
   background:
-    radial-gradient(ellipse 90% 18% at 78% 44%, rgba(125, 240, 255, 0.56), transparent 70%),
-    radial-gradient(ellipse 85% 22% at 76% 58%, rgba(255, 196, 120, 0.24), transparent 68%),
-    radial-gradient(ellipse 95% 30% at 80% 72%, rgba(232, 121, 249, 0.48), transparent 72%);
+    radial-gradient(ellipse 90% 18% at 78% 44%, rgba(255, 255, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 85% 22% at 76% 58%, rgba(200, 204, 212, 0.12), transparent 68%),
+    radial-gradient(ellipse 95% 30% at 80% 72%, rgba(140, 144, 152, 0.18), transparent 72%);
   transform: rotate(10deg);
   transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -423,7 +457,7 @@
   font-size: clamp(2.5rem, 4.3vw, 3.65rem);
   font-weight: 400;
   font-style: italic;
-  color: #52e8ff;
+  color: #b8bcc4;
   margin-top: 2px;
 }
 
@@ -461,8 +495,8 @@
   background: #ffffff;
   transform: translate(-50%, -50%);
   box-shadow:
-    0 0 12px 3px rgba(102, 240, 255, 0.95),
-    0 0 26px 6px rgba(34, 211, 238, 0.55);
+    0 0 12px 3px rgba(255, 255, 255, 0.7),
+    0 0 24px 6px rgba(200, 204, 212, 0.35);
   transition: left 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -652,8 +686,8 @@
   gap: 6px;
   padding: 5px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(8px);
 }
 
@@ -664,7 +698,7 @@
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.28);
+  background: rgba(255, 255, 255, 0.32);
   cursor: pointer;
   transition:
     width 240ms ease,
@@ -680,11 +714,11 @@
 
 .social-controls__dot.is-selected {
   width: 16px;
-  background: #0284c7;
+  background: #ffffff;
 }
 
 .social-controls__dot:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
