@@ -737,6 +737,10 @@
 
 /* Mobile: < 768px */
 @media (max-width: 767px) {
+  .social-bg-orb {
+    width: clamp(340px, 95vw, 540px);
+  }
+
   .social-showcase {
     --center-w: min(78vw, 340px);
     --center-h: min(56svh, 420px);
