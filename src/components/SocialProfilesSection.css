@@ -11,7 +11,7 @@
 }
 
 .social-showcase {
-  --bg-canvas: #f2f2f2;
+  --bg-canvas: #000000;
   --center-w: clamp(300px, 30vw, 430px);
   --center-h: clamp(370px, 38vw, 525px);
   --side-w: clamp(320px, 35vw, 540px);
@@ -28,8 +28,19 @@
   width: 100%;
   min-height: clamp(640px, 88svh, 960px);
   padding: clamp(48px, 6vh, 80px) 0 clamp(40px, 5vh, 64px);
-  background: #000000;
+  background: #080706;
   font-family: 'Times New Roman MT', 'Times New Roman', Times, serif;
+}
+
+.social-showcase::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
 }
 
 .social-bg-orb {
@@ -224,103 +235,105 @@
   flex-direction: column;
   width: 100%;
   height: 100%;
-  border-radius: 26px;
+  border-radius: 22px;
   overflow: hidden;
   text-decoration: none;
-  color: #f8fbff;
+  color: #f5f0e6;
   isolation: isolate;
+  filter: contrast(0.96) saturate(0.84) sepia(0.08);
   transition:
     transform 460ms cubic-bezier(0.2, 0.75, 0.25, 1),
     box-shadow 420ms ease,
     filter 420ms ease;
 }
 
+.social-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cardGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cardGrain)'/%3E%3C/svg%3E");
+}
+
 .social-card:focus-visible {
-  outline: 3px solid #0284c7;
+  outline: 3px solid #e6d5b8;
   outline-offset: 6px;
 }
 
 .social-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  filter: contrast(0.98) saturate(0.9) sepia(0.06);
 }
 
-/* Blue featured surface */
+/* Kodak film muted blue surface */
 .social-card--blue {
   background:
-    radial-gradient(ellipse 68% 58% at 88% 88%, rgba(76, 240, 255, 0.92), transparent 52%),
-    radial-gradient(ellipse 75% 70% at 68% 66%, rgba(6, 112, 255, 0.88), transparent 58%),
-    radial-gradient(ellipse 80% 60% at 22% 92%, rgba(0, 92, 245, 0.9), transparent 62%),
-    linear-gradient(155deg, #021127 6%, #041c49 42%, #075ae6 76%, #0b85eb 100%);
-  border: 1px solid rgba(118, 239, 255, 0.36);
+    radial-gradient(ellipse 70% 58% at 86% 86%, rgba(120, 195, 205, 0.42), transparent 54%),
+    radial-gradient(ellipse 75% 70% at 62% 64%, rgba(36, 92, 148, 0.75), transparent 60%),
+    linear-gradient(155deg, #0a111a 6%, #13263d 44%, #1e4670 78%, #2e678f 100%);
+  border: 1px solid rgba(235, 224, 205, 0.2);
   box-shadow:
-    0 0 30px rgba(0, 210, 255, 0.22),
-    0 26px 70px rgba(0, 82, 210, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 22px 60px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 248, 235, 0.14);
 }
 
 .social-card--blue:hover {
   box-shadow:
-    0 0 42px rgba(0, 224, 255, 0.34),
-    0 32px 80px rgba(0, 87, 210, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 28px 72px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 248, 235, 0.22);
 }
 
-/* Magenta / Burgundy GitHub surface */
+/* Kodak film muted burgundy / rust surface */
 .social-card--magenta {
   background:
-    radial-gradient(ellipse 70% 58% at 16% 52%, rgba(255, 92, 32, 0.88), transparent 56%),
-    radial-gradient(ellipse 75% 60% at 28% 92%, rgba(255, 18, 130, 0.85), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 80% 18%, rgba(162, 16, 62, 0.72), transparent 65%),
-    linear-gradient(135deg, #1b0309 4%, #5a081e 38%, #a10a3b 70%, #cf1063 100%);
-  border: 1px solid rgba(255, 150, 195, 0.28);
+    radial-gradient(ellipse 70% 58% at 18% 52%, rgba(205, 112, 72, 0.48), transparent 58%),
+    radial-gradient(ellipse 75% 60% at 28% 90%, rgba(168, 52, 82, 0.56), transparent 62%),
+    linear-gradient(135deg, #170b0c 4%, #3c1219 40%, #6b1d2c 74%, #8a2c44 100%);
+  border: 1px solid rgba(235, 215, 205, 0.18);
   box-shadow:
-    0 0 28px rgba(255, 36, 128, 0.22),
-    0 24px 60px rgba(130, 8, 52, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 20px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 244, 232, 0.12);
 }
 
 .social-card--magenta:hover {
   box-shadow:
-    0 0 38px rgba(255, 56, 148, 0.34),
-    0 28px 72px rgba(150, 10, 62, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 26px 68px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 244, 232, 0.2);
 }
 
-/* Violet / Purple LinkedIn surface */
+/* Kodak film muted plum / violet surface */
 .social-card--violet {
   background:
-    radial-gradient(ellipse 65% 50% at 88% 36%, rgba(92, 214, 255, 0.78), transparent 54%),
-    radial-gradient(ellipse 75% 65% at 72% 88%, rgba(180, 72, 255, 0.86), transparent 60%),
-    radial-gradient(ellipse 60% 55% at 18% 18%, rgba(44, 12, 92, 0.9), transparent 68%),
-    linear-gradient(145deg, #1b063b 6%, #4a129e 44%, #7b25da 76%, #a84ef8 100%);
-  border: 1px solid rgba(196, 152, 255, 0.3);
+    radial-gradient(ellipse 65% 50% at 86% 38%, rgba(145, 185, 200, 0.36), transparent 56%),
+    radial-gradient(ellipse 75% 65% at 70% 86%, rgba(125, 86, 155, 0.52), transparent 62%),
+    linear-gradient(145deg, #120d1a 6%, #2a1c42 46%, #47306b 78%, #63468a 100%);
+  border: 1px solid rgba(230, 220, 235, 0.18);
   box-shadow:
-    0 0 28px rgba(145, 72, 255, 0.24),
-    0 24px 60px rgba(72, 16, 160, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 20px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 248, 240, 0.14);
 }
 
 .social-card--violet:hover {
   box-shadow:
-    0 0 38px rgba(162, 96, 255, 0.36),
-    0 28px 72px rgba(84, 20, 178, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    0 26px 68px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 248, 240, 0.22);
 }
 
-/* Neutral / Slate surface for additional profiles */
+/* Kodak film warm charcoal surface */
 .social-card--neutral {
   background:
-    radial-gradient(ellipse 70% 60% at 82% 84%, rgba(56, 189, 248, 0.45), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 18% 20%, rgba(99, 102, 241, 0.32), transparent 62%),
-    linear-gradient(155deg, #090d16 8%, #131c2e 52%, #1d2c4a 100%);
-  border: 1px solid rgba(148, 197, 255, 0.26);
+    radial-gradient(ellipse 70% 60% at 82% 84%, rgba(190, 175, 150, 0.24), transparent 55%),
+    linear-gradient(155deg, #0e0d0c 8%, #1c1b18 52%, #2c2a25 100%);
+  border: 1px solid rgba(235, 225, 205, 0.18);
   box-shadow:
-    0 0 24px rgba(56, 189, 248, 0.16),
-    0 24px 60px rgba(15, 23, 42, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 20px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 248, 235, 0.14);
 }
 
-/* Decorative streaks, curved ribbon, and rim highlight */
+/* Minimal, understated ribbon & streaks */
 .social-card__streaks,
 .social-card__ribbon,
 .social-card__rim {
@@ -336,14 +349,11 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at 64% 38%,
-    rgba(110, 248, 255, 0.62) 0%,
-    rgba(22, 185, 255, 0.32) 32%,
-    rgba(4, 34, 96, 0.18) 62%,
-    transparent 76%
+    rgba(195, 225, 230, 0.26) 0%,
+    rgba(85, 145, 175, 0.16) 36%,
+    transparent 74%
   );
-  box-shadow:
-    inset 0 2px 18px rgba(150, 252, 255, 0.72),
-    0 -8px 34px rgba(34, 224, 255, 0.42);
+  box-shadow: inset 0 1px 12px rgba(245, 240, 225, 0.22);
   transform: rotate(-16deg);
   transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -353,10 +363,7 @@
 }
 
 .social-card--magenta .social-card__streaks {
-  background:
-    radial-gradient(ellipse 90% 18% at 24% 62%, rgba(255, 214, 120, 0.48), transparent 70%),
-    radial-gradient(ellipse 85% 22% at 20% 66%, rgba(80, 235, 255, 0.28), transparent 68%),
-    radial-gradient(ellipse 95% 28% at 15% 56%, rgba(255, 118, 42, 0.55), transparent 72%);
+  background: radial-gradient(ellipse 90% 24% at 20% 60%, rgba(225, 165, 120, 0.24), transparent 70%);
   transform: rotate(-12deg);
   transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -366,10 +373,7 @@
 }
 
 .social-card--violet .social-card__streaks {
-  background:
-    radial-gradient(ellipse 90% 18% at 78% 44%, rgba(125, 240, 255, 0.56), transparent 70%),
-    radial-gradient(ellipse 85% 22% at 76% 58%, rgba(255, 196, 120, 0.24), transparent 68%),
-    radial-gradient(ellipse 95% 30% at 80% 72%, rgba(232, 121, 249, 0.48), transparent 72%);
+  background: radial-gradient(ellipse 90% 24% at 78% 52%, rgba(185, 210, 220, 0.22), transparent 70%);
   transform: rotate(10deg);
   transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -482,14 +486,12 @@
 .social-card__track-orb {
   position: absolute;
   top: 50%;
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #f5f0e6;
   transform: translate(-50%, -50%);
-  box-shadow:
-    0 0 12px 3px rgba(102, 240, 255, 0.95),
-    0 0 26px 6px rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 10px 2px rgba(245, 240, 230, 0.45);
   transition: left 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
